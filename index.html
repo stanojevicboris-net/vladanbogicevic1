@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vladan Bogićević - diplomirani fizioterapeut, Šabac</title>
+<meta name="description" content="Fizioterapija i rehabilitacija u Letnjikovcu kod Šapca. Postoperativni oporavak, sportske povrede, tecar i elektroterapija. Više od 10 godina rada. Pozovite 063 000 00 00.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plava: #14294d;
+    --plava-svetla: #26456f;
+    --pozadina: #fcfcfb;
+    --pozadina-2: #f6f5f2;
+    --tekst: #16181c;
+    --tekst-mek: #3a3e45;
+    --tekst-tih: #6b7079;
+    --linija: #e4e2dd;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--pozadina);
+    color: var(--tekst);
+    font-family: "Manrope", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, iframe { max-width: 100%; }
+  p { text-wrap: pretty; }
+  a { color: var(--tekst); text-decoration: none; }
+  a:hover { color: var(--plava); }
+  h1, h2, h3 { font-family: "Sora", Helvetica, Arial, sans-serif; letter-spacing: -0.02em; }
+  .u { max-width: 1100px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 24px); }
+  .sekcija { padding: clamp(64px, 9vw, 112px) 0; }
+  .linija-gore { border-top: 1px solid var(--linija); }
+  .nadnaslov { margin: 0 0 18px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--plava); }
+  .akcent { color: var(--plava); }
+  .dugme {
+    display: inline-block; background: var(--plava); color: #fff;
+    padding: 17px 32px; border-radius: 8px; font-weight: 600; font-size: 17px;
+    transition: background 180ms ease;
+  }
+  .dugme:hover { background: var(--plava-svetla); color: #fff; }
+  .dugme-belo {
+    display: inline-block; background: #fff; color: var(--plava);
+    padding: 15px 28px; border-radius: 8px; font-weight: 600; font-size: 16px;
+    transition: background 180ms ease;
+  }
+  .dugme-belo:hover { background: #cfdcee; color: var(--plava); }
+
+  /* navbar */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--plava-svetla); border-bottom: 1px solid var(--plava);
+    animation: navDrop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .nav-red {
+    max-width: 1100px; margin: 0 auto; padding: 16px clamp(18px, 5vw, 24px);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .logo { display: flex; flex-direction: column; gap: 2px; color: #fff; animation: navFade 500ms 200ms ease-out both; }
+  .logo b { font-family: "Sora", Helvetica, sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .logo span { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #b9cbe4; }
+  .logo:hover { color: #fff; }
+  nav.desktop { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  nav.desktop a {
+    color: #dbe6f3; padding-bottom: 4px; border-bottom: 2px solid transparent;
+    transition: color 180ms ease, border-color 220ms ease;
+    animation: navFade 500ms 300ms ease-out both;
+  }
+  nav.desktop a:hover { color: #fff; border-bottom-color: #fff; }
+  nav.desktop a.tel {
+    background: #fff; color: var(--plava); padding: 11px 20px; border-radius: 8px;
+    font-weight: 600; border-bottom: 0; transition: background 160ms ease, transform 160ms ease;
+  }
+  nav.desktop a.tel:hover { background: #dbe6f3; transform: translateY(-1px); }
+  .hamburger {
+    display: none; width: 46px; height: 46px; flex-direction: column; justify-content: center;
+    gap: 6px; padding: 0 10px; background: none; border: 1px solid #4d6c99; border-radius: 8px; cursor: pointer;
+  }
+  .hamburger span { display: block; height: 2px; background: #fff; border-radius: 2px; transition: transform 240ms ease, opacity 200ms ease; }
+  .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  nav.mobilni { display: none; border-top: 1px solid #4d6c99; padding: 12px clamp(18px, 5vw, 24px) 24px; }
+  nav.mobilni.otvoren { display: grid; gap: 2px; font-size: 17px; animation: navFade 260ms ease-out both; }
+  nav.mobilni a { color: #dbe6f3; padding: 14px 0; border-bottom: 1px solid #33537f; }
+  nav.mobilni a.tel {
+    margin-top: 16px; background: #fff; color: var(--plava); padding: 16px 20px;
+    border-radius: 8px; font-weight: 600; text-align: center; border-bottom: 0;
+  }
+
+  /* hero */
+  #pocetna { padding: clamp(56px, 9vw, 104px) 0 clamp(56px, 8vw, 96px); }
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 56px; align-items: center; }
+  .hero > div:first-child { animation: fadeUp 700ms ease-out both; }
+  h1 { margin: 0 0 8px; font-weight: 600; font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.03em; }
+  .crta { height: 3px; width: 96px; background: var(--plava); margin: 22px 0 26px; transform-origin: left; animation: lineGrow 800ms 300ms ease-out both; }
+  .hero p { margin: 0 0 14px; font-size: 18px; line-height: 1.65; max-width: 56ch; color: var(--tekst-mek); }
+  .hero-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 34px; }
+  .okvir-slike { border: 1px solid var(--linija); overflow: hidden; animation: fadeUp 700ms 150ms ease-out both; }
+  .okvir-slike img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* brojevi */
+  .brojevi { border-top: 1px solid var(--linija); border-bottom: 1px solid var(--linija); background: var(--pozadina-2); }
+  .brojevi .u { padding-top: clamp(36px, 6vw, 44px); padding-bottom: clamp(36px, 6vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 32px; }
+  .broj { font-family: "Sora", Helvetica, sans-serif; font-size: 32px; font-weight: 600; line-height: 1; color: var(--plava); }
+  .broj + div { margin-top: 8px; font-size: 15px; color: var(--tekst-tih); }
+
+  /* o meni */
+  .dve { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px; }
+  h2 { margin: 0 0 24px; font-weight: 600; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.12; }
+  .o-meni p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; max-width: 62ch; color: var(--tekst-mek); }
+
+  /* usluge */
+  .kartice { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+  .kartica { background: #eef2f8; border: 1px solid #dde4ef; padding: 36px 32px; transition: background 200ms ease; }
+  .kartica:hover { background: #e2e9f4; }
+  .kartica h3 { margin: 20px 0 12px; font-weight: 600; font-size: 20px; line-height: 1.3; }
+  .kartica p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--tekst-mek); max-width: 46ch; }
+  .uvod { margin: 0 0 56px; font-size: 17px; line-height: 1.65; max-width: 60ch; color: var(--tekst-mek); }
+
+  /* koraci */
+  .koraci { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px; }
+  .korak { border-top: 1px solid #cdcac3; padding-top: 22px; }
+  .korak .oznaka { font-family: "Sora", Helvetica, sans-serif; font-size: 14px; letter-spacing: 0.12em; color: var(--plava); }
+  .korak h3 { margin: 12px 0 10px; font-weight: 600; font-size: 20px; }
+  .korak p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--tekst-mek); max-width: 42ch; }
+
+  /* izjava */
+  .izjava { background: var(--plava); color: #fff; }
+  .izjava .u { padding-top: clamp(64px, 9vw, 104px); padding-bottom: clamp(64px, 9vw, 104px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 56px; align-items: center; }
+  .izjava .veliko { margin: 0; font-family: "Sora", Helvetica, sans-serif; font-weight: 500; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.25; letter-spacing: -0.02em; max-width: 20ch; }
+  .izjava .mala { margin: 0 0 22px; font-size: 17px; line-height: 1.7; color: #cfdcee; max-width: 50ch; }
+  .izjava .crta-bela { height: 3px; width: 64px; background: #fff; margin-bottom: 28px; }
+
+  /* recenzije */
+  .recenzije { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 28px; }
+  .recenzija { border: 1px solid var(--linija); padding: 32px; }
+  .recenzija .crta-mala { height: 2px; width: 40px; background: var(--plava); margin-bottom: 22px; }
+  .recenzija p { margin: 0 0 22px; font-size: 17px; line-height: 1.7; }
+  .recenzija .ime { margin: 0; font-size: 14px; color: var(--tekst-tih); }
+
+  /* pitanja */
+  .pitanja-red { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px; align-items: start; }
+  .akordeon { display: grid; gap: 1px; background: #ddd9d2; border: 1px solid #ddd9d2; }
+  .stavka { background: var(--pozadina); }
+  .stavka button {
+    width: 100%; text-align: left; background: none; border: 0; padding: 22px 24px; min-height: 44px;
+    font-family: "Sora", Helvetica, sans-serif; font-size: 17px; font-weight: 600; color: var(--tekst);
+    cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  }
+  .stavka button .znak { color: var(--plava); font-size: 22px; line-height: 1; }
+  .odgovor { max-height: 0; overflow: hidden; transition: max-height 320ms ease; }
+  .stavka.otvorena .odgovor { max-height: 320px; }
+  .odgovor p { margin: 0; padding: 0 24px 26px; font-size: 16px; line-height: 1.7; color: var(--tekst-mek); max-width: 60ch; }
+
+  /* galerija */
+  .galerija { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 20px; }
+  .galerija figure { margin: 0; border: 1px solid var(--linija); background: var(--pozadina-2); transition: transform 240ms ease; }
+  .galerija figure:hover { transform: translateY(-4px); }
+  .galerija img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .zaglavlje-red { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
+
+  /* kontakt */
+  .kontakt-red { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px; align-items: start; }
+  .info { border: 1px solid var(--linija); padding: 30px; display: grid; gap: 18px; font-size: 16px; line-height: 1.55; }
+  .info .oznaka { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tekst-tih); }
+  .info .vrednost { margin-top: 6px; }
+  .info > div + div { border-top: 1px solid var(--linija); padding-top: 18px; }
+  .mapa { border: 1px solid var(--linija); overflow: hidden; }
+  .mapa iframe { display: block; width: 100%; height: 300px; border: 0; }
+  .mapa-nogica { border-top: 1px solid var(--linija); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--pozadina-2); font-size: 15px; }
+  .instagram { margin-top: 28px; display: flex; align-items: center; gap: 12px; }
+  .instagram a { font-size: 16px; border-bottom: 1px solid #cdcac3; padding-bottom: 2px; }
+
+  footer { background: var(--plava); }
+  footer .u { padding-top: clamp(32px, 6vw, 44px); padding-bottom: clamp(32px, 6vw, 44px); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 15px; color: #b9cbe4; }
+  footer a { color: #fff; }
+  footer a:hover { color: #cfdcee; }
+  footer .linkovi { display: flex; gap: 24px; flex-wrap: wrap; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes lineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes navDrop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+  @keyframes navFade { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+  [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+  [data-reveal].vidljivo { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav.desktop { display: none; }
+    .hamburger { display: flex; }
+    .hero, .dve { gap: 36px; }
+    .izjava .u, .pitanja-red { gap: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    [data-reveal] { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-red">
+    <a class="logo" href="#pocetna">
+      <b>Vladan Bogićević</b>
+      <span>diplomirani fizioterapeut</span>
+    </a>
+    <nav class="desktop">
+      <a href="#o-meni">O meni</a>
+      <a href="#usluge">Usluge</a>
+      <a href="#recenzije">Recenzije</a>
+      <a href="#pitanja">Pitanja</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="tel" href="tel:+38163000000">063 000 00 00</a>
+    </nav>
+    <button class="hamburger" type="button" aria-label="Meni" aria-expanded="false" aria-controls="meni">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobilni" id="meni">
+    <a href="#o-meni">O meni</a>
+    <a href="#usluge">Usluge</a>
+    <a href="#recenzije">Recenzije</a>
+    <a href="#pitanja">Pitanja</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="tel" href="tel:+38163000000">Pozovite 063 000 00 00</a>
+  </nav>
+</header>
+
+<section id="pocetna">
+  <div class="u hero">
+    <div>
+      <p class="nadnaslov">Letnjikovac, Šabac</p>
+      <h1>Bol prolazi<br><span class="akcent">kad se pokret vrati</span></h1>
+      <div class="crta"></div>
+      <p>Radim sa ljudima posle operacije kolena, kuka i ramena, sa sportistima kojima je pukao mišić i sa onima koji su se ukleštili dok su podizali dete.</p>
+      <p>Više od 10 godina u sali. Termin traje 30-60 minuta.</p>
+      <div class="hero-cta">
+        <a class="dugme" href="tel:+38163000000">Pozovite 063 000 00 00</a>
+        <span style="font-size: 15px; color: var(--tekst-tih);">Ponedeljak - petak, 16h - 21h</span>
+      </div>
+    </div>
+    <div class="okvir-slike" style="background: #fff; aspect-ratio: 4 / 5;">
+      <img src="images/misicni-sistem.jpg" alt="Mišićni sistem, prednja i zadnja strana" style="object-fit: contain;">
+    </div>
+  </div>
+</section>
+
+<section class="brojevi">
+  <div class="u">
+    <div data-reveal>
+      <div class="broj"><span data-count="10">10</span>+ godina</div>
+      <div>rada u rehabilitaciji</div>
+    </div>
+    <div data-reveal>
+      <div class="broj"><span data-count="30">30</span>-<span data-count="60">60</span> minuta</div>
+      <div>jedan termin, puna posvećenost</div>
+    </div>
+    <div data-reveal>
+      <div class="broj"><span data-count="9">9</span> usluga</div>
+      <div>od tecara do kineziterapije</div>
+    </div>
+  </div>
+</section>
+
+<section id="o-meni" class="sekcija">
+  <div class="u dve">
+    <div class="okvir-slike" data-reveal>
+      <img src="images/sala.jpg" alt="Sala tokom terapije" style="min-height: 400px;">
+    </div>
+    <div class="o-meni" data-reveal>
+      <p class="nadnaslov">O meni</p>
+      <h2>Fizioterapeut koji <span class="akcent">vodi ceo vaš oporavak</span></h2>
+      <p>Zovem se Vladan Bogićević, diplomirani fizioterapeut. Počeo sam na ortopedskom odeljenju, tamo gde ljudi prvi put stanu na nogu posle ugradnje proteze kuka.</p>
+      <p>Danas radim u svojoj ordinaciji na Letnjikovcu. Kroz nju su prošli i tinejdžeri sa povredom kolena i ljudi u sedamdesetima sa novim kukom.</p>
+      <p>Ne obećavam da će jedan tretman skinuti bol. Posle prvog pregleda kažem koliko termina očekujem i šta radite kod kuće između njih. Ako mislim da vam treba lekar ili snimak, kažem to odmah.</p>
+    </div>
+  </div>
+</section>
+
+<section id="usluge" class="sekcija linija-gore">
+  <div class="u">
+    <p class="nadnaslov">Usluge</p>
+    <h2>Šta <span class="akcent">konkretno radim</span></h2>
+    <p class="uvod">Ako niste sigurni gde spadate, pozovite i opišite šta boli. Za dva minuta razgovora znam da li mogu da pomognem.</p>
+    <div class="kartice">
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 15 C9 9, 15 9, 19 15"></path><circle cx="12" cy="18" r="1.6"></circle>
+        </svg>
+        <h3>Fizikalna terapija</h3>
+        <p>Pregledam vas, radim rukama i uključim aparate kad treba. Krećemo od toga zašto boli, a ne samo od mesta gde boli.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 14 L8 14 L10 8 L14 18 L16 14 L20 14"></path>
+        </svg>
+        <h3>Tecar terapija</h3>
+        <p>Radiofrekventna struja koja greje tkivo dublje od obloge. Dobro ide na svež otok i na staru tetivu koja ne prolazi mesecima.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M13 3 L6 13 L11 13 L10 21 L18 10 L12 10 Z"></path>
+        </svg>
+        <h3>Elektroterapija</h3>
+        <p>Struje koje smanjuju bol i bude mišić koji posle gipsa ne ume da se uključi. Ne boli, osetite peckanje.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <circle cx="7" cy="8" r="2.4"></circle><path d="M7 11 L7 18"></path><path d="M4 21 L7 18 L11 20"></path><path d="M13 6 C18 9, 18 15, 13 18"></path>
+        </svg>
+        <h3>Ultrazvučna terapija</h3>
+        <p>Za tetive i ožiljno tkivo, najčešće rame i Ahilova tetiva. Traje desetak minuta i ide uz vežbe, ne umesto njih.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="8" width="4" height="8" rx="1"></rect><rect x="17" y="8" width="4" height="8" rx="1"></rect><path d="M7 12 L17 12"></path>
+        </svg>
+        <h3>Kineziterapija</h3>
+        <p>Vežbe sa opterećenjem, trakama i šipkom. Cilj je da noga ili ruka izdrži ono što ste radili pre povrede.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 20 L10 12 L14 16 L20 6"></path><circle cx="10" cy="12" r="1.6"></circle>
+        </svg>
+        <h3>Postoperativni oporavak</h3>
+        <p>Koleno, kuk, rame, Ahilova tetiva. Prvo opseg pokreta, pa snaga, pa hod bez šepanja. Pratim protokol vašeg hirurga.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="8"></circle><path d="M12 4 L12 12 L17 15"></path>
+        </svg>
+        <h3>Oporavak sportista</h3>
+        <p>Zadnja loža, skočni zglob, teniski lakat. Radimo do sprinta i promene pravca, ne do trenutka kad prestane da boli u mirovanju.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6 L20 6"></path><path d="M4 12 L20 12"></path><path d="M4 18 L13 18"></path>
+        </svg>
+        <h3>Pregled i plan vežbi</h3>
+        <p>Za one koji treniraju sami. Testiram, kažem gde je problem i dam vežbe napisane na papiru. Jedan termin, bez obaveze da nastavite kod mene.</p>
+      </div>
+      <div class="kartica">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 4 C10 8, 10 16, 6 20"></path><path d="M12 4 C16 8, 16 16, 12 20"></path><path d="M18 4 C22 8, 22 16, 18 20"></path>
+        </svg>
+        <h3>Lymphastim drenaža</h3>
+        <p>Čizme pritiskaju nogu deo po deo i isteruju otok. Dobro ide posle operacije kolena i kod teških, natečenih nogu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcija linija-gore" style="background: var(--pozadina-2);">
+  <div class="u">
+    <p class="nadnaslov">Prvi termin</p>
+    <h2>Kako izgleda <span class="akcent">kad prvi put dođete</span></h2>
+    <div class="koraci">
+      <div class="korak" data-reveal>
+        <div class="oznaka">01</div>
+        <h3>Razgovor, <span data-count="15">15</span> minuta</h3>
+        <p>Kada je počelo, šta pogoršava bol, šta ste probali. Donesite snimke i otpusnu listu ako ih imate.</p>
+      </div>
+      <div class="korak" data-reveal>
+        <div class="oznaka">02</div>
+        <h3>Testiranje pokreta</h3>
+        <p>Merim opseg i snagu, poredim levu i desnu stranu. Vidite brojke, pa kasnije znate da li ide napred.</p>
+      </div>
+      <div class="korak" data-reveal>
+        <div class="oznaka">03</div>
+        <h3>Plan i prve vežbe</h3>
+        <p>Kažem koliko termina očekujem i koliko dugo. Odlazite sa dve do tri vežbe za kuću.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="izjava">
+  <div class="u">
+    <div>
+      <div class="crta-bela"></div>
+      <p class="veliko">Ne lečim snimak. Lečim čoveka koji ne može da zaveže pertlu.</p>
+    </div>
+    <div>
+      <p class="mala">Snimak pokaže oštećenje, ali ne pokaže šta vas sputava. Zato uvek pitam šta ste prestali da radite otkad boli, i to vraćamo prvo.</p>
+      <a class="dugme-belo" href="tel:+38163000000">Zakažite termin</a>
+    </div>
+  </div>
+</section>
+
+<section id="recenzije" class="sekcija linija-gore">
+  <div class="u">
+    <p class="nadnaslov">Recenzije</p>
+    <h2 style="margin-bottom: 56px;">Šta kažu ljudi <span class="akcent">koji su prošli oporavak</span></h2>
+    <div class="recenzije">
+      <div class="recenzija" data-reveal>
+        <div class="crta-mala"></div>
+        <p>Posle operacije prednjeg ukrštenog ligamenta nisam mogao da ispravim koleno. Vladan mi je prvog dana rekao koliko će trajati i nije se pomerio od tog roka. Vratio sam se na trening u sedmom mesecu.</p>
+        <p class="ime">Miloš, 27, fudbal</p>
+      </div>
+      <div class="recenzija" data-reveal>
+        <div class="crta-mala"></div>
+        <p>Leđa su me ubijala dve godine. Kod njega sam prvi put dobila vežbe napisane na papiru i objašnjenje zašto ih radim. Posle šest termina spavam celu noć.</p>
+        <p class="ime">Jelena, 41, Šabac</p>
+      </div>
+      <div class="recenzija" data-reveal>
+        <div class="crta-mala"></div>
+        <p>Otac ima 74 godine i protezu kuka. Vladan je dolazio dok nije mogao sam do sale. Sada šeta do pijace bez štapa.</p>
+        <p class="ime">Dragan, sin pacijenta</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pitanja" class="sekcija linija-gore" style="background: var(--pozadina-2);">
+  <div class="u pitanja-red">
+    <div>
+      <p class="nadnaslov">Najčešća pitanja</p>
+      <h2>Ono što ljudi <span class="akcent">pitaju na telefon</span></h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; max-width: 46ch; color: var(--tekst-mek);">Ako nema vašeg pitanja, pozovite. Kratak razgovor je brži od poruke.</p>
+    </div>
+    <div class="akordeon">
+      <div class="stavka otvorena">
+        <button type="button" aria-expanded="true"><span>Treba li mi uput ili nalaz lekara</span><span class="znak">&minus;</span></button>
+        <div class="odgovor"><p>Ne treba. Ako imate snimak ili otpusnu listu, donesite, pomaže mi. Ako nemate, testiram vas i vidim gde je problem.</p></div>
+      </div>
+      <div class="stavka">
+        <button type="button" aria-expanded="false"><span>Koliko termina mi treba</span><span class="znak">+</span></button>
+        <div class="odgovor"><p>Zavisi od povrede. Za ukleštenje obično 4 do 6. Za koleno posle operacije mesecima, sa smanjenjem broja termina kako napredujete. Broj kažem posle prvog pregleda.</p></div>
+      </div>
+      <div class="stavka">
+        <button type="button" aria-expanded="false"><span>Da li terapija boli</span><span class="znak">+</span></button>
+        <div class="odgovor"><p>Aparati ne bole. Rad rukama i vežbe mogu da budu neprijatni, ali ne radim preko bola koji vas grči. Recite mi kada je previše i stanem.</p></div>
+      </div>
+      <div class="stavka">
+        <button type="button" aria-expanded="false"><span>Mogu li da dođem bez zakazivanja</span><span class="znak">+</span></button>
+        <div class="odgovor"><p>Ne. Termine dajem samo telefonom. Mesto obično nađem u roku od dva dana.</p></div>
+      </div>
+      <div class="stavka">
+        <button type="button" aria-expanded="false"><span>Šta radim između dva termina</span><span class="znak">+</span></button>
+        <div class="odgovor"><p>Vežbe koje ste dobili na papiru, svaki dan po petnaest minuta. Taj deo nosi najveći deo napretka, terapija u ordinaciji ga samo otvara.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ordinacija" class="sekcija linija-gore">
+  <div class="u">
+    <div class="zaglavlje-red">
+      <div>
+        <p class="nadnaslov">Ordinacija</p>
+        <h2 style="margin: 0;">Gde ćete <span class="akcent">provoditi terapiju</span></h2>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--tekst-tih); max-width: 34ch;">Jedna sala, aparati i prostor za vežbe na jednom mestu.</p>
+    </div>
+    <div class="galerija">
+      <figure><img src="images/tejping.jpg" alt="Kinezio tejp na skočnom zglobu i ramenu"></figure>
+      <figure><img src="images/stolovi.jpg" alt="Stolovi za terapiju u ordinaciji"></figure>
+      <figure><img src="images/aparat.jpg" alt="Aparat za perkusionu masažu"></figure>
+      <figure><img src="images/bicikl.jpg" alt="Sobni bicikl za vežbe kolena"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="sekcija linija-gore">
+  <div class="u kontakt-red">
+    <div>
+      <h2 style="font-size: clamp(30px, 4vw, 48px); line-height: 1.08; max-width: 18ch;">Pozovite i recite <span class="akcent">šta boli</span></h2>
+      <p style="margin: 0 0 32px; font-size: 17px; line-height: 1.7; max-width: 52ch; color: var(--tekst-mek);">Termin dogovaramo na telefon, tako je najbrže. Ako ne stignem da se javim, zovem vas istog dana.</p>
+      <a class="dugme" href="tel:+38163000000" style="padding: 18px 34px; font-size: 19px;">063 000 00 00</a>
+      <div class="instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14294d" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17" cy="7" r="1"></circle>
+        </svg>
+        <a href="https://instagram.com/vladan_bogicevic_fizio" target="_blank" rel="noopener">@vladan_bogicevic_fizio</a>
+      </div>
+    </div>
+    <div style="display: grid; gap: 24px;">
+      <div class="info">
+        <div>
+          <div class="oznaka">Radno vreme</div>
+          <div class="vrednost">Ponedeljak - petak, 16h - 21h. Subota i nedelja neradni.</div>
+        </div>
+        <div>
+          <div class="oznaka">Parking</div>
+          <div class="vrednost">Besplatan ispred ordinacije.</div>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=19.6947%2C44.7290%2C19.7147%2C44.7390&amp;layer=mapnik&amp;marker=44.7340336%2C19.7047426" title="Jovana Jovanovića Zmaja 21, Letnjikovac, Šabac" loading="lazy"></iframe>
+        <div class="mapa-nogica">
+          <span>Jovana Jovanovića Zmaja 21, Letnjikovac, Šabac</span>
+          <a href="https://www.openstreetmap.org/?mlat=44.7340336&amp;mlon=19.7047426#map=17/44.7340336/19.7047426" target="_blank" rel="noopener" style="color: var(--plava); font-weight: 600; border-bottom: 1px solid #b9cbe4; padding-bottom: 2px;">Otvori mapu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="u">
+    <span>Diplomirani fizioterapeut Vladan Bogićević, Letnjikovac, Šabac</span>
+    <div class="linkovi">
+      <a href="tel:+38163000000">063 000 00 00</a>
+      <a href="https://instagram.com/vladan_bogicevic_fizio" target="_blank" rel="noopener">@vladan_bogicevic_fizio</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // hamburger
+  var dugmeMeni = document.querySelector('.hamburger');
+  var meni = document.getElementById('meni');
+  dugmeMeni.addEventListener('click', function () {
+    var otvoren = dugmeMeni.getAttribute('aria-expanded') === 'true';
+    dugmeMeni.setAttribute('aria-expanded', String(!otvoren));
+    meni.classList.toggle('otvoren', !otvoren);
+  });
+  meni.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      dugmeMeni.setAttribute('aria-expanded', 'false');
+      meni.classList.remove('otvoren');
+    });
+  });
+
+  // akordeon
+  document.querySelectorAll('.akordeon .stavka').forEach(function (stavka) {
+    stavka.querySelector('button').addEventListener('click', function () {
+      var bila = stavka.classList.contains('otvorena');
+      document.querySelectorAll('.akordeon .stavka').forEach(function (s) {
+        s.classList.remove('otvorena');
+        s.querySelector('.znak').innerHTML = '+';
+        s.querySelector('button').setAttribute('aria-expanded', 'false');
+      });
+      if (!bila) {
+        stavka.classList.add('otvorena');
+        stavka.querySelector('.znak').innerHTML = '&minus;';
+        stavka.querySelector('button').setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // pojavljivanje sekcija + odbrojavanje
+  var smanjenaAnimacija = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var brojevi = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var blokovi = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+  function odbroj(span) {
+    if (span.dataset.counted) return;
+    span.dataset.counted = '1';
+    var cilj = parseInt(span.dataset.count, 10) || 0;
+    var t0 = performance.now();
+    function korak(t) {
+      var p = Math.min(1, (t - t0) / 1100);
+      span.textContent = String(Math.round(cilj * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(korak);
+    }
+    requestAnimationFrame(korak);
+  }
+
+  if (smanjenaAnimacija || !('IntersectionObserver' in window)) {
+    blokovi.forEach(function (b) { b.classList.add('vidljivo'); });
+  } else {
+    brojevi.forEach(function (s) {
+      if (s.getBoundingClientRect().top > window.innerHeight) s.textContent = '0';
+    });
+    var oko = new IntersectionObserver(function (unosi) {
+      unosi.forEach(function (u) {
+        if (!u.isIntersecting && u.boundingClientRect.top > 0) return;
+        u.target.classList.add('vidljivo');
+        u.target.querySelectorAll('[data-count]').forEach(odbroj);
+        oko.unobserve(u.target);
+      });
+    }, { threshold: 0.15 });
+    blokovi.forEach(function (b) { oko.observe(b); });
+    var okoBroj = new IntersectionObserver(function (unosi) {
+      unosi.forEach(function (u) {
+        if (u.isIntersecting || u.boundingClientRect.top < 0) { odbroj(u.target); okoBroj.unobserve(u.target); }
+      });
+    }, { threshold: 0.4 });
+    brojevi.forEach(function (s) { okoBroj.observe(s); });
+    var cistka = function () {
+      blokovi.forEach(function (b) {
+        if (b.classList.contains('vidljivo')) return;
+        if (b.getBoundingClientRect().top < window.innerHeight * 0.9) {
+          b.classList.add('vidljivo');
+          b.querySelectorAll('[data-count]').forEach(odbroj);
+          oko.unobserve(b);
+        }
+      });
+      brojevi.forEach(function (s) {
+        if (s.dataset.counted) return;
+        var r = s.getBoundingClientRect();
+        if (r.bottom < 0) {
+          s.dataset.counted = '1';
+          s.textContent = s.dataset.count;
+          okoBroj.unobserve(s);
+        } else if (r.top < window.innerHeight * 0.9) {
+          odbroj(s);
+          okoBroj.unobserve(s);
+        }
+      });
+    };
+    window.addEventListener('scroll', cistka, { passive: true });
+    window.addEventListener('resize', cistka, { passive: true });
+    window.addEventListener('hashchange', cistka);
+    setTimeout(cistka, 500);
+  }
+</script>
+
+</body>
+</html>
